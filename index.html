@@ -268,7 +268,7 @@ import { getPointsSummary, getHistory } from './js/points-client.js';
 import { mountAvatar } from './js/avatar.js';
 import { getSessions } from './js/session-client.js';
 import { getVocabDailyLog } from './js/vocab-client.js';
-import { UNITS } from './js/units.js?v=2'; // units.js를 고치면 숫자를 올려서 브라우저 캐시를 피한다
+import { UNITS } from './js/units.js?v=3'; // units.js를 고치면 숫자를 올려서 브라우저 캐시를 피한다
 
 function unitLabel(id) { return 'Unit ' + id.replace('unit', ''); }
 function fmtPts(p) { return (p % 1 === 0 ? p : p.toFixed(1)) + '점'; }
