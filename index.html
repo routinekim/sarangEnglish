@@ -338,6 +338,13 @@ function fmtDuration(sec) {
   return min < 60 ? `${min}분` : `${Math.floor(min / 60)}시간 ${min % 60}분`;
 }
 
+// 'YYYY-MM-DD' → 'MM/DD(요일)'
+function fmtMonthDayWeekday(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const wd = '일월화수목금토'[new Date(y, m - 1, d).getDay()];
+  return `${date.slice(5).replace('-', '/')}(${wd})`;
+}
+
 function renderHistory() {
   const listEl = document.getElementById('histList');
   const emptyEl = document.getElementById('histEmpty');
@@ -377,7 +384,7 @@ function renderHistory() {
         <span class="h-times">🔊 듣기 ${fmtTime(s.listen_start_at)} · 1️⃣ 첫 문제 ${fmtTime(s.first_answer_at)} · 🏁 마지막 문제 ${fmtTime(s.last_answer_at)} · ⏱ ${fmtDuration(itemSeconds(it))}</span>
       </li>`;
     }).join('');
-    return `<li class="h-day"><span class="h-date">${date.slice(5).replace('-', '/')}</span><span class="h-total">총 공부시간 ${fmtDuration(totalSec)}</span></li>${rows}`;
+    return `<li class="h-day"><span class="h-date">${fmtMonthDayWeekday(date)}</span><span class="h-total">총 공부시간 ${fmtDuration(totalSec)}</span></li>${rows}`;
   }).join('');
   emptyEl.hidden = dates.length > 0;
 }
