@@ -45,4 +45,5 @@ export const UNITS = [
   { n: 42, topic: 'Music', title: 'The Story of "Silent Night"', sentence: 'A humble song, sung with a sincere heart, can travel farther than anyone expects.' },
   { n: 43, topic: 'Rides', title: 'From Ice Slides to Steel: The Roller Coaster Story', sentence: 'A ride that lasts only a few minutes took people hundreds of years to invent.' },
   { n: 44, topic: 'History', title: 'The King\'s Eight-Day Journey to Hwaseong', sentence: 'Thanks to these records, the eight days of 1795 have not been forgotten.' },
+  { n: 45, topic: 'Pets', title: 'The Hidden Skills of a Snail', sentence: 'So the next time you see a snail, remember that its slow life is built on clever solutions.' },
 ];
