@@ -143,13 +143,6 @@ body {
 .record-top .total small { font-size: 16px; color: var(--muted); font-family: "Noto Sans KR"; }
 .record-top .level { background: var(--gold-soft); color: var(--gold); font-family: "Jua"; font-size: 14px; border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
 
-.badges-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-.badge-dot {
-  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 15px; background: var(--line); color: var(--muted);
-}
-.badge-dot.got { background: var(--mint-soft); color: var(--mint); }
-
 .cal { border-top: 1px dashed var(--line); padding-top: 14px; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .cal-head .label { font-family: "Jua"; font-size: 15px; color: var(--plum); }
@@ -225,7 +218,6 @@ footer { text-align: center; padding: 20px 0 calc(20px + env(safe-area-inset-bot
       <div class="total" id="recTotal">0<small>점</small></div>
       <span class="level" id="recLevel">Lv.1</span>
     </div>
-    <div class="badges-row" id="recBadges"></div>
     <div class="cal">
       <div class="cal-head">
         <button id="calPrev" aria-label="이전 달">‹</button>
@@ -284,15 +276,6 @@ function fmtTime(iso) {
   const d = new Date(iso);
   const h = d.getHours();
   return `${h < 12 ? '오전' : '오후'}${h % 12 || 12}시${d.getMinutes()}분`;
-}
-
-function renderBadges(badgeUnits) {
-  const set = new Set(badgeUnits);
-  document.getElementById('recBadges').innerHTML = Array.from({ length: UNITS.length }, (_, i) => {
-    const id = 'unit' + String(i + 1).padStart(2, '0');
-    const got = set.has(id);
-    return `<span class="badge-dot ${got ? 'got' : ''}" title="${unitLabel(id)} ${got ? '완료' : '미완료'}">${got ? '🎖️' : i + 1}</span>`;
-  }).join('');
 }
 
 function renderCalendar() {
@@ -540,7 +523,6 @@ document.getElementById('unitPager').addEventListener('click', (e) => {
 
   document.getElementById('recTotal').innerHTML = `${fmtPts(pointsSummary.total).replace('점', '')}<small>점</small>`;
   document.getElementById('recLevel').textContent = `Lv.${pointsSummary.level}`;
-  renderBadges(pointsSummary.badgeUnits);
   allHistory = history;
   allSessions = sessions;
   allVocabLog = vocabLog;
