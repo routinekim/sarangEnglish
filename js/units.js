@@ -46,4 +46,5 @@ export const UNITS = [
   { n: 43, topic: 'Rides', title: 'From Ice Slides to Steel: The Roller Coaster Story', sentence: 'A ride that lasts only a few minutes took people hundreds of years to invent.' },
   { n: 44, topic: 'History', title: 'The King\'s Eight-Day Journey to Hwaseong', sentence: 'Thanks to these records, the eight days of 1795 have not been forgotten.' },
   { n: 45, topic: 'Pets', title: 'The Hidden Skills of a Snail', sentence: 'So the next time you see a snail, remember that its slow life is built on clever solutions.' },
+  { n: 46, topic: 'History', title: 'King Sejong and the Gift of Hangul', sentence: 'Every time you send a text message to a friend in Korean, you are using a gift that a king made for ordinary people almost six hundred years ago.' },
 ];
