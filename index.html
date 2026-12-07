@@ -291,7 +291,7 @@ function renderBadges(badgeUnits) {
   document.getElementById('recBadges').innerHTML = Array.from({ length: UNITS.length }, (_, i) => {
     const id = 'unit' + String(i + 1).padStart(2, '0');
     const got = set.has(id);
-    return `<span class="badge-dot ${got ? 'got' : ''}" title="${unitLabel(id)} ${got ? '완료' : '미완료'}">${got ? '🎖️' : i + 1}</span>`;
+    return `<span class="badge-dot ${got ? 'got' : ''}" title="${unitLabel(id)} ${got ? '완료' : '미완료'}">${i + 1}</span>`;
   }).join('');
 }
 
