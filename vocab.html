@@ -70,13 +70,11 @@ body {
 .flashcard.flipped .hint { display: none; }
 .say { border: 0; background: var(--coral-soft); color: var(--coral); border-radius: 99px; font-size: 13px; padding: 5px 12px; cursor: pointer; font-family: inherit; }
 .flashcard .say-word { margin-top: 10px; }
-.flashcard .detail { display: none; width: 100%; margin-top: 12px; text-align: left; }
-.flashcard.flipped .detail { display: block; }
+.flashcard .detail { width: 100%; margin-top: 12px; text-align: left; }
 .flashcard .detail .en-def { display: flex; align-items: flex-start; gap: 8px; background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 15px; }
 .flashcard .detail .en-def span { flex: 1; min-width: 0; }
 .flashcard .detail .en-def .say { padding: 5px 9px; }
-.flashcard .examples { display: none; list-style: none; width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); text-align: left; }
-.flashcard.flipped .examples { display: block; }
+.flashcard .examples { list-style: none; width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); text-align: left; }
 .flashcard .examples li { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
 .flashcard .examples .ex { flex: 1; min-width: 0; font-size: 15px; }
 .flashcard .examples .say { padding: 5px 9px; }
@@ -223,11 +221,11 @@ function renderReview(bonusPoints) {
       <div class="word">${current.word}</div>
       <button class="say say-word" data-say="word">🔊 다시 듣기</button>
       <div class="meaning">${current.meaning}</div>
+      <div class="hint">탭해서 뜻 보기</div>
       ${enDef ? `<div class="detail">
         <div class="en-def"><span>${enDef}</span><button class="say" data-say="def" aria-label="영어 설명 듣기">🔊</button></div>
       </div>` : ''}
       <div class="unit-tag">${current.unit_id ? current.unit_id.replace('unit', 'Unit ') : ''}</div>
-      <div class="hint">탭해서 뜻 보기</div>
       <ul class="examples">${examples.map((en, i) => `
         <li><div class="ex">${en}</div><button class="say" data-say="${i}" aria-label="문장 듣기">🔊</button></li>`).join('')}
       </ul>
